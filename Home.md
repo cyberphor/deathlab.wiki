@@ -1,5 +1,54 @@
 ## Welcome to the deathlab wiki!
 
+## Installation
+**Step 1.** Download the software required. 
+
+**Step 2.** Download Death Lab. 
+```bash
+git clone https://github.com/cyberphor/deathlab
+```
+
+**Step 3.** Login to Azure.
+```bash
+az login
+```
+
+**Step 4.** Set your subscription. 
+```bash
+az account set --subscription "Personal"
+```
+
+**Step 5.** Run Terraform. 
+```bash
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+terraform -chdir=terraform apply
+```
+
+**Step 6.** Run Terraform again when you want to tear down Death Lab.
+```bash
+terraform -chdir=terraform destroy
+```
+
+## Usage
+### Account Information
+| Role         | Username          | Password         |
+| ------------ | ----------------- | ---------------- |
+| Domain Admin | buzz.lightyear.da | 1qaz2wsx!QAZ@WSX | 
+| User         | buzz.lightyear    | 1qaz2wsx!QAZ@WSX |
+
+### Network Information
+| Virtual Machine   | Hostname | IP Address     | Operating System    | Apps             |
+| ----------------- | -------- | -------------- | ------------------- | ---------------- |
+| Firewall          | FW01     | 192.168.56.254 | FreeBSD             | pfsense          |
+| Workstation       | WK01     | 192.168.56.01  | Windows 11          | Chrome           |
+| Domain Controller | DC01     | 192.168.56.129 | Windows Server 2019 | Active Directory |
+| Email Server      | MX01     | 192.168.56.130 | Windows Server 2019 | Mail Server      |
+| Event Collector   | EC01     | 192.168.56.193 | Windows Server 2019 | Winlogbeat       |
+| SIEM Server       | SIEM     | 192.168.56.194 | CentOS 7            | Elastic          |
+| Adversary         | APT0     | DHCP Lease     | Kali Linux          | Hacker Tools     |
+
+
 ### Hardware Requirements
 * CPU: 16 cores
 * RAM: 32 GBs
